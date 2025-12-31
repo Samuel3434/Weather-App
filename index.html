@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="main.css" />
+    <style></style>
+  </head>
+
+  <body>
+    <nav>
+      <div class="search-bar">
+        <div class="search-wrapper" id="searchWrapper">
+          <input
+            id="cityInput"
+            type="text"
+            placeholder="Search for a city..."
+          />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            class="search-icon"
+            id="searchIcon"
+          >
+            <path
+              d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342z"
+            />
+            <path
+              d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z"
+            />
+            <path
+              d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5"
+            />
+          </svg>
+          <div class="search-history-dis" id="searchHistoryDis"></div>
+        </div>
+        <button id="searchBtn" class="search-text A-btn3">Search</button>
+        <button id="searchBtn" class="search-btn" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+            <path
+              d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398l3.85 3.85a1 
+               1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242 
+               1.656a5.5 5.5 0 1 1 0-11 
+               5.5 5.5 0 0 1 0 11z"
+            />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="dashboard">
+      <div class="main-card cyber-matrix">
+        <div class="basic-data">
+          <div>
+            <h2 id="CityNameView" class="cyber-glitch">...</h2>
+            <p id="WeatherView">...</p>
+            <div class="temp">
+              <div class="temprature-data-two-scales">
+                <span id="celciusScale">...</span>
+                <span id="faranightScale" class="inactive" onload="">...</span>
+              </div>
+              <button>
+                <svg
+                  id="convertTemprature"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  fill="white"
+                  class="bi bi-arrow-repeat"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41m-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9"
+                  />
+                  <path
+                    fill-rule="evenodd"
+                    d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5 5 0 0 0 8 3M3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="details">
+            <p id="WindView">...</p>
+            <p id="HumidityView">..</p>
+            <p id="PressureView">..</p>
+          </div>
+        </div>
+        <div class="additional-details">
+          <div class="detail-grid">
+            <div class="detail-item hover-effect">
+              <span class="detail-label">Max Temp</span>
+              <span class="detail-value" id="tempMaxView">--</span>
+            </div>
+            <div class="detail-item hover-effect">
+              <span class="detail-label">Min Temp</span>
+              <span class="detail-value" id="tempMinView">--</span>
+            </div>
+            <div class="detail-item hover-effect">
+              <span class="detail-label">Wind Degrees</span>
+              <span class="detail-value" id="windDegView">--</span>
+            </div>
+            <div class="detail-item hover-effect">
+              <span class="detail-label">Time Zone</span>
+              <span class="detail-value" id="timeZoneView">--</span>
+            </div>
+            <div class="detail-item hover-effect">
+              <span class="detail-label">Ground Level</span>
+              <span class="detail-value" id="groundLevelView">--</span>
+            </div>
+            <div class="detail-item hover-effect">
+              <span class="detail-label">Sea Level</span>
+              <span class="detail-value" id="seaLevelView">--</span>
+            </div>
+            <div class="detail-item hover-effect">
+              <span class="detail-label">Latitude</span>
+              <span class="detail-value" id="latitudeView">--</span>
+            </div>
+            <div class="detail-item hover-effect">
+              <span class="detail-label">Longtude</span>
+              <span class="detail-value" id="longtudeView">--</span>
+            </div>
+          </div>
+        </div>
+        <div class="more-btn-container">
+          <button class="more-btn" id="moreBtn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              fill="white"
+              viewBox="0 0 16 16"
+              class="arrow-icon"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M1.5 8a.5.5 0 0 1 .5-.5h10.793l-3.147-3.146a.5.5 0 1 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 1 1-.708-.708L12.793 8.5H2a.5.5 0 0 1-.5-.5z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="forecast">
+        <h3>Forecast</h3>
+        <div class="forecast-cards">
+          <div class="forecast-card cyber-matrix">
+            <p>...</p>
+            <p class="emojie">...</p>
+            <p>...</p>
+            <p>...</p>
+          </div>
+          <div class="forecast-card cyber-matrix">
+            <p>...</p>
+            <p class="emojie">...</p>
+            <p>...</p>
+            <p>...</p>
+          </div>
+          <div class="forecast-card cyber-matrix">
+            <p>...</p>
+            <p class="emojie">...</p>
+            <p>...</p>
+            <p>...</p>
+          </div>
+          <div class="forecast-card cyber-matrix">
+            <p>...</p>
+            <p class="emojie">...</p>
+            <p>...</p>
+            <p>...</p>
+          </div>
+        </div>
+
+        <div class="locations">
+          <div class="location-card">
+            <p>...</p>
+            <p>...</p>
+          </div>
+          <div class="location-card">
+            <p>...</p>
+            <p>...</p>
+          </div>
+          <div class="location-card">
+            <p>...</p>
+            <p>...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- HTML -->
+    <div id="errorModal" class="error-modal A-btn10">
+      <div class="error-content">
+        <span class="close-error" onclick="hideError()">&times;</span>
+        <p id="errorMessage"></p>
+      </div>
+    </div>
+
+    <div id="offlineError" class="offline-error A-btn10">
+      <div class="offline-content">
+        <div class="offline-icon">📶</div>
+        <p>No Internet Connection</p>
+        <p class="offline-subtext">Please check your network settings</p>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+      const rotateBtn = document.getElementById("moreBtn");
+      const arrowIcon = rotateBtn.querySelector(".arrow-icon");
+
+      rotateBtn.addEventListener("click", () => {
+        arrowIcon.classList.toggle("rotated");
+      });
+
+      const error = new Audio("audio/error.mp3");
+      const pop_up = new Audio("audio/pop-up.mp3");
+      function showError(message) {
+        const modal = document.getElementById("errorModal");
+        const errorMessage = document.getElementById("errorMessage");
+        errorMessage.textContent = message;
+        modal.style.display = "flex";
+        error.play();
+      }
+
+      function hideError() {
+        document.getElementById("errorModal").style.display = "none";
+        pop_up.play();
+      }
+
+      const button3 = new Audio("audio/button-3.mp3");
+
+      initializeAudio();
+      function initializeAudio() {
+        let Abtn3 = document.querySelectorAll(".A-btn3");
+        Abtn3.forEach((melodicTone) => {
+          melodicTone.addEventListener("click", () => {
+            button3.play();
+          });
+        });
+      }
+
+      document.querySelectorAll(".cyber-matrix").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const x = (e.clientX - centerX) / rect.width;
+          const y = (e.clientY - centerY) / rect.height;
+          card.style.setProperty("--x", x);
+          card.style.setProperty("--y", y);
+        });
+        card.addEventListener("mouseout", () => {
+          card.style.setProperty("--x", 0);
+          card.style.setProperty("--y", 0);
+        });
+      });
+    </script>
+  </body>
+</html>
